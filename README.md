@@ -21,7 +21,7 @@
 
 Requires macOS 14 Sonoma or later, on an Apple Silicon or Intel Mac.
 
-1. Download `Chalky-<version>.dmg` (or `.zip`) from the Releases page.
+1. Download `Chalky-<version>.dmg` (or `.zip`) from the [Releases page](https://github.com/arvind-mehra/chalky/releases).
 2. Drag **Chalky** into **Applications**.
 3. **First launch:** Chalky isn't notarized by Apple yet, so macOS asks once:
    - Open Chalky. macOS says it can't verify it, so click **Done**.
@@ -31,7 +31,7 @@ Requires macOS 14 Sonoma or later, on an Apple Silicon or Intel Mac.
 
 **Homebrew** (once the tap is published):
 ```bash
-brew install --cask OWNER/tap/chalky
+brew install --cask arvind-mehra/tap/chalky
 ```
 
 ## Using it
