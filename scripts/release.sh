@@ -25,10 +25,13 @@ mkdir -p "$STAGE"
 
 echo "==> Building universal binary (arm64 + x86_64)"
 swift build -c release --arch arm64 --arch x86_64 --scratch-path "$SCRATCH"
-BIN="$SCRATCH/apple/Products/Release/Chalky"
-[[ -f "$BIN" ]] || BIN="$(find "$SCRATCH" -type f -name Chalky -perm -u+x -path '*Release*' | head -1)"
+BIN="$(find "$SCRATCH" -type f -name Chalky -perm -u+x -path '*Products/Release*' | head -1)"
+[[ -n "$BIN" ]] || { echo "error: universal binary not found under $SCRATCH" >&2; exit 1; }
 strip -x -o "$STAGE/Chalky.bin" "$BIN"
-lipo "$STAGE/Chalky.bin" -verify_arch arm64 x86_64
+ARCHS="$(lipo -archs "$STAGE/Chalky.bin")"
+[[ "$ARCHS" == *arm64* && "$ARCHS" == *x86_64* ]] || { echo "error: expected arm64 + x86_64, got: $ARCHS" >&2; exit 1; }
+MINOS="$(vtool -show-build "$STAGE/Chalky.bin" | awk '/minos/ {print $2}' | sort -u | tr '\n' ' ')"
+echo "    architectures: $ARCHS | minimum macOS: $MINOS"
 
 echo "==> Assembling app"
 scripts/make-app.sh "$STAGE/Chalky.bin" "$APP" "$BUILD"

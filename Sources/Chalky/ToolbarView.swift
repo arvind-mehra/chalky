@@ -74,7 +74,7 @@ struct ToolbarView: View {
             Divider()
             Button("Clear Board…") { store.canvas?.confirmClear() }
             Divider()
-            Button("Settings & Shortcuts…") { NSApp.sendAction(Selector(("openSettings")), to: nil, from: nil) }
+            Button("Settings & Shortcuts…") { NSApp.sendAction(#selector(AppDelegate.openSettings), to: nil, from: nil) }
         } label: {
             Image(systemName: "ellipsis")
                 .font(.system(size: 13, weight: .semibold))
