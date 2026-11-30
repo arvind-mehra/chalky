@@ -37,6 +37,8 @@ Requires macOS 14 Sonoma or later, on an Apple Silicon or Intel Mac.
 brew install --cask arvind-mehra/tap/chalky
 ```
 
+Homebrew installs the same app, so the **First launch** step above applies here too.
+
 ### Build from source
 
 If you'd rather not run a downloaded app, build it yourself. Apps you build on your own Mac open without the first-launch prompt. You need Xcode 15 or later (or its command-line tools):

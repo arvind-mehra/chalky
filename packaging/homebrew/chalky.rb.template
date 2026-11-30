@@ -10,7 +10,7 @@ cask "chalky" do
   desc "Floating chalkboard in the menu bar, with a time-lapse Rewind of every board"
   homepage "https://github.com/arvind-mehra/chalky"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Chalky.app"
 
