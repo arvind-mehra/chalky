@@ -1,0 +1,21 @@
+# Homebrew cask for Chalky. scripts/release.sh fills in version and sha256 → dist/chalky.rb.
+# Before publishing, replace OWNER with your GitHub user or org, then put the file in a tap repo
+# named `homebrew-tap` under Casks/chalky.rb. Users install with:  brew install --cask OWNER/tap/chalky
+cask "chalky" do
+  version "@VERSION@"
+  sha256 "@SHA256@"
+
+  url "https://github.com/OWNER/chalky/releases/download/v#{version}/Chalky-#{version}.zip"
+  name "Chalky"
+  desc "Floating chalkboard in the menu bar, with a time-lapse Rewind of every board"
+  homepage "https://github.com/OWNER/chalky"
+
+  depends_on macos: ">= :sonoma"
+
+  app "Chalky.app"
+
+  zap trash: [
+    "~/Library/Application Support/Chalky",
+    "~/Library/Preferences/local.chalky.plist",
+  ]
+end
