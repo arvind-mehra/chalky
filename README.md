@@ -21,6 +21,8 @@
 
 Requires macOS 14 Sonoma or later, on an Apple Silicon or Intel Mac.
 
+### Download
+
 1. Download `Chalky-<version>.dmg` (or `.zip`) from the [Releases page](https://github.com/arvind-mehra/chalky/releases).
 2. Drag **Chalky** into **Applications**.
 3. **First launch:** Chalky isn't notarized by Apple yet, so macOS asks once:
@@ -29,10 +31,23 @@ Requires macOS 14 Sonoma or later, on an Apple Silicon or Intel Mac.
 
    Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/Chalky.app`
 
-**Homebrew** (once the tap is published):
+### Homebrew
+
 ```bash
 brew install --cask arvind-mehra/tap/chalky
 ```
+
+### Build from source
+
+If you'd rather not run a downloaded app, build it yourself. Apps you build on your own Mac open without the first-launch prompt. You need Xcode 15 or later (or its command-line tools):
+
+```bash
+git clone https://github.com/arvind-mehra/chalky.git
+cd chalky
+./build.sh --run
+```
+
+This builds `build/Chalky.app` and opens it. Move it to Applications to keep it.
 
 ## Using it
 
@@ -50,31 +65,9 @@ The full list is in **Settings**: right-click the menu bar icon, or open **⋯ �
 
 Quit Chalky from its menu bar icon, delete `Chalky.app`, and optionally remove `~/Library/Application Support/Chalky` and `~/Library/Preferences/local.chalky.plist`.
 
-## Build from source
+## Contributing
 
-Requires Xcode 15 or later (or its command-line tools).
-
-```bash
-./build.sh --run                 # development build for this Mac, opens it
-scripts/release.sh               # universal release → dist/ (zip, dmg, checksums, Homebrew cask)
-swift scripts/make-icon.swift    # regenerate the app icon
-```
-
-Development checks (not part of release builds):
-
-```bash
-swift build && .build/debug/Chalky --selftest /tmp/chalky-selftest.png
-swift build -c release -Xswiftc -DCHALKY_TESTS && .build/release/Chalky --profile
-```
-
-### Releasing
-
-1. Bump `VERSION`.
-2. Run `scripts/release.sh`. It writes `dist/Chalky-<version>.zip`, `.dmg`, `SHA256SUMS.txt` and `chalky.rb`.
-3. Create a GitHub release tagged `v<version>` and attach the zip and dmg.
-4. Copy `dist/chalky.rb` into your tap repo as `Casks/chalky.rb`.
-
-With a paid Apple Developer account, set `CHALKY_SIGN_ID` and `CHALKY_NOTARY_PROFILE` before step 2. The script then signs with your Developer ID and notarizes, so users don't see the first-launch prompt. See the comments at the top of `scripts/release.sh`.
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and find your way around the code.
 
 ## License
 
