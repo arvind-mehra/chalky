@@ -4,7 +4,7 @@
 
 **Every board comes with a time-lapse.** Rewind replays how your board was drawn, stroke by stroke, and exports it as a GIF or video to share.
 
-<!-- Add a Rewind demo GIF here: ![Chalky Rewind](docs/rewind.gif) -->
+![A chalk drawing of a rocket lifting off, replayed stroke by stroke with Rewind](docs/rewind.gif)
 
 ## Features
 
