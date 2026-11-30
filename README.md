@@ -67,6 +67,10 @@ The full list is in **Settings**: right-click the menu bar icon, or open **⋯ �
 
 Quit Chalky from its menu bar icon, delete `Chalky.app`, and optionally remove `~/Library/Application Support/Chalky` and `~/Library/Preferences/local.chalky.plist`.
 
+## Support
+
+If Chalky is useful to you, you can [buy me a coffee](https://buymeacoffee.com/arvindmehra) ☕
+
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and find your way around the code.
