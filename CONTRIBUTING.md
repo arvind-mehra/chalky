@@ -47,6 +47,7 @@ All the code is in `Sources/Chalky/`:
 | File | What it does |
 |---|---|
 | `main.swift`, `AppDelegate.swift` | Launch, menu bar icon and menu, settings window, migration from the old name |
+| `MenuBarIcon.swift` | The menu bar glyph, drawn in code |
 | `BoardPanel.swift` | The floating window that sits over all apps and Spaces, show/hide, color panel |
 | `CanvasView.swift` | The board: input, tools, pan/zoom, text editing, selection, live drawing |
 | `BoardModel.swift` | Items (strokes, shapes, text), geometry, hit-testing, drawing, eraser and chalk ghost, chalk brush |

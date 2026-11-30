@@ -16,9 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = statusItem.button {
-            let img = NSImage(systemSymbolName: "scribble.variable", accessibilityDescription: "Chalky")
-            img?.isTemplate = true
-            button.image = img
+            button.image = MenuBarIcon.make()
             button.target = self
             button.action = #selector(statusClicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
