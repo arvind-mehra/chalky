@@ -85,6 +85,7 @@ final class BoardPanel: NSPanel {
         canvas.commitText()
         if NSColorPanel.sharedColorPanelExists { NSColorPanel.shared.orderOut(nil) }
         orderOut(nil)
+        canvas.itemLayer.invalidate()   // free the drawing cache while hidden; rebuilt on next open
         store.saveNow()
         // Hand focus back to whatever app was in use before the board opened.
         if NSApp.isActive { NSApp.hide(nil) }

@@ -74,5 +74,16 @@ A tiny macOS menu bar app. One click opens a floating chalkboard that sits above
 - **Copy as image**: copies the visible area to the clipboard as PNG (⇧⌘C).
 - **Keyboard shortcuts** for the tools, as listed above.
 
+## Performance & footprint (v0.1.0, measured)
+- **Download:** 1.7 MB zip or 2.1 MB DMG, universal (Apple Silicon + Intel), macOS 14+.
+- **Memory:** about 21 MB in the menu bar with the board hidden (the drawing cache is freed while hidden), and about 43 MB with the board open.
+- **Drawing cache** (`DrawingCache.swift`): finished drawings live in an offscreen layer. Changes repaint only what changed, panning shifts pixels and paints just the exposed strip, pinch-zoom previews the scaled layer and repaints sharp when the zoom settles, and live drawing repaints only a small rect around the pen. With 2,000 strokes: a window repaint takes about 9 ms and finishing a stroke 11–18 ms.
+- **Rewind history** stores only what each step added or removed (the full z-order only when needed), so it grows linearly: 2,000 strokes is about 5 MB. Rewind keeps each item version once, plus id-only order snapshots every 40 steps: about 6 MB for 200 strokes and 26 MB for 2,000.
+- Development checks: `--selftest` (debug builds), and `--profile` (release builds with `-DCHALKY_TESTS`).
+
+## Distribution
+- `scripts/release.sh` → `dist/`: universal app, zip, DMG (with an Applications link), SHA256SUMS, and a Homebrew cask filled in from `packaging/homebrew/chalky.rb.template`. Ad-hoc signed by default. `CHALKY_SIGN_ID` and `CHALKY_NOTARY_PROFILE` enable Developer ID signing and notarization.
+- Version lives in `VERSION`. The build number is the git commit count.
+
 ## Out of scope (v1)
 Multiple boards, export to file, layers, images, collaboration, launch at login, signed distribution.

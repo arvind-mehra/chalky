@@ -98,6 +98,8 @@ final class CanvasView: NSView, NSTextViewDelegate {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let ctx = NSGraphicsContext.current?.cgContext else { return }
+        // Nothing to paint while the board's window is hidden (keeps memory low in the menu bar).
+        if let window, !window.isVisible, !exporting { return }
         if exportingTransparent {
             ctx.clear(dirtyRect)
         } else {
@@ -122,7 +124,7 @@ final class CanvasView: NSView, NSTextViewDelegate {
         }
         let backing = window?.backingScaleFactor ?? 2
         itemLayer.update(items: cached, size: bounds.size, backing: backing, offset: store.viewOffset,
-                         scale: scale, allowStaleScale: Date() < zoomingUntil)
+                         scale: scale, allowStaleScale: Date() < zoomingUntil, for: ctx)
         ctx.saveGState()
         ctx.scaleBy(x: 1 / scale, y: 1 / scale)
         ctx.translateBy(x: -store.viewOffset.x, y: -store.viewOffset.y)   // back to view space
